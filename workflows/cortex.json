@@ -3,166 +3,6 @@
   "nodes": [
     {
       "parameters": {
-        "content": "# 🧠 CORTEX\nA second brain you text. Every region below is a real agent, tool or step doing that region's job.",
-        "height": 280,
-        "width": 760,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -460,
-        -1320
-      ],
-      "id": "2ef73ba3-c8ef-5180-9980-5d9412ce1948",
-      "name": "Title"
-    },
-    {
-      "parameters": {
-        "content": "## Left & right hemispheres\nBig open questions go to both halves. The corpus callosum merges logic and imagination into one answer.",
-        "height": 280,
-        "width": 1100,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        300,
-        -1320
-      ],
-      "id": "847541be-c0f0-549b-85a0-2463300a045f",
-      "name": "Hemispheres"
-    },
-    {
-      "parameters": {
-        "content": "## Frontal lobe\nPlans, decides and calls the other regions as tools.",
-        "height": 720,
-        "width": 1000,
-        "color": 5
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -460,
-        -1040
-      ],
-      "id": "2b1c4d62-f6d6-512b-b0cb-f096e69592f3",
-      "name": "Frontal lobe"
-    },
-    {
-      "parameters": {
-        "content": "## Parietal lobe\nSenses the outside world: weather, calendar, facts.",
-        "height": 620,
-        "width": 760,
-        "color": 6
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1400,
-        -1040
-      ],
-      "id": "f878a399-3f4b-5f87-8d4f-f0365a81c550",
-      "name": "Parietal lobe"
-    },
-    {
-      "parameters": {
-        "content": "## Occipital lobe\nVision: reads the photos you send.",
-        "height": 560,
-        "width": 520,
-        "color": 2
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        2160,
-        -620
-      ],
-      "id": "ebfa9736-031f-5204-8bca-2570b767fdbe",
-      "name": "Occipital lobe"
-    },
-    {
-      "parameters": {
-        "content": "## Temporal lobe\nWernicke's area understands speech. The hippocampus stores and recalls memories. The amygdala reads mood.",
-        "height": 560,
-        "width": 1240,
-        "color": 4
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        540,
-        -320
-      ],
-      "id": "b0f62ae6-5280-5bd1-9e0b-92ab8685226a",
-      "name": "Temporal lobe"
-    },
-    {
-      "parameters": {
-        "content": "## Thalamus\nRelays every sense to the cortex.",
-        "height": 300,
-        "width": 600,
-        "color": 1
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1780,
-        -60
-      ],
-      "id": "15e96496-de78-58c6-a660-d286a70af0fc",
-      "name": "Thalamus"
-    },
-    {
-      "parameters": {
-        "content": "## Broca's area\nSpeech: answers by text, voice note or chat.",
-        "height": 600,
-        "width": 1000,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -460,
-        -320
-      ],
-      "id": "70e2583f-6a14-5e0a-a40f-568b25a85dbe",
-      "name": "Broca's area"
-    },
-    {
-      "parameters": {
-        "content": "## Cerebellum\nTiming and habits: fires reminders the frontal lobe scheduled.",
-        "height": 600,
-        "width": 600,
-        "color": 6
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        2380,
-        -60
-      ],
-      "id": "abb3fb3a-46d1-534c-8174-023eeecdb08c",
-      "name": "Cerebellum"
-    },
-    {
-      "parameters": {
-        "content": "## Brainstem\nKeeps it alive: every signal enters here.",
-        "height": 400,
-        "width": 840,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1540,
-        260
-      ],
-      "id": "173ae73c-2cc1-5761-9742-650e559499c1",
-      "name": "Brainstem"
-    },
-    {
-      "parameters": {
         "updates": [
           "message"
         ],
@@ -173,8 +13,8 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.2,
       "position": [
-        1600,
-        380
+        -384,
+        1360
       ],
       "id": "5356360b-bbc0-51a6-9885-39347b98be93",
       "name": "Brainstem: Telegram",
@@ -192,8 +32,8 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        1600,
-        540
+        -384,
+        1552
       ],
       "id": "f172c717-7946-5761-82c5-61c968c09dcc",
       "name": "Brainstem: Chat",
@@ -261,8 +101,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        1860,
-        380
+        -176,
+        1344
       ],
       "id": "ca735a65-c50b-5d3d-a1e4-186d5196ab43",
       "name": "Sensory router"
@@ -283,8 +123,8 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        980,
-        -40
+        128,
+        1136
       ],
       "id": "bef7131e-6b61-5bb6-ad70-85bd00069522",
       "name": "Wernicke's area: transcribe"
@@ -306,8 +146,8 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        2300,
-        -420
+        128,
+        1328
       ],
       "id": "5040ada4-7e1c-5745-b87c-099be1f2ef7f",
       "name": "Visual cortex: see photo"
@@ -347,8 +187,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1180,
-        -40
+        304,
+        1136
       ],
       "id": "7043a34e-c4cb-532f-860d-bbcad9303273",
       "name": "Heard"
@@ -388,8 +228,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2300,
-        -220
+        304,
+        1328
       ],
       "id": "d7c75c4a-b8be-550a-a5cf-7078b0bdc781",
       "name": "Seen"
@@ -429,8 +269,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1880,
-        100
+        304,
+        1504
       ],
       "id": "e123af1c-9e2e-5719-a80a-84e7d5264419",
       "name": "Read"
@@ -470,8 +310,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1860,
-        540
+        304,
+        1664
       ],
       "id": "024ef6d8-880c-5751-85ff-ef0153f4714b",
       "name": "Typed"
@@ -494,8 +334,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2100,
-        100
+        688,
+        1392
       ],
       "id": "ba971f7e-45a5-58be-b894-55f3b1896381",
       "name": "Thalamus relay"
@@ -516,8 +356,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        1560,
-        -200
+        880,
+        1392
       ],
       "id": "2a18073c-70ab-5aab-bed8-11b15bfb8f60",
       "name": "Amygdala: gut feeling"
@@ -534,8 +374,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        0,
-        -760
+        1248,
+        1392
       ],
       "id": "5debfeef-bf6c-52f7-9e1f-42e9caef90eb",
       "name": "Frontal lobe: Cortex agent"
@@ -550,8 +390,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        860,
-        -560
+        976,
+        2560
       ],
       "id": "9e263b17-977d-5a30-8b46-e7f4ca2f20f5",
       "name": "Neurons (OpenRouter)"
@@ -565,8 +405,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.3,
       "position": [
-        -160,
-        -520
+        1344,
+        1616
       ],
       "id": "68a16c93-d018-5d02-aa51-a46cb3e972aa",
       "name": "Working memory"
@@ -578,8 +418,8 @@
       "type": "@n8n/n8n-nodes-langchain.toolThink",
       "typeVersion": 1.1,
       "position": [
-        -380,
-        -520
+        1840,
+        1584
       ],
       "id": "2e48862a-ab0a-5227-ac3c-21aa4a83024b",
       "name": "prefrontal_think"
@@ -599,8 +439,8 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.3,
       "position": [
-        620,
-        -200
+        1568,
+        1584
       ],
       "id": "04ece733-4372-59e4-94a4-83e3df2b3ee3",
       "name": "hippocampus_recall"
@@ -612,8 +452,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
-        700,
-        40
+        1728,
+        1728
       ],
       "id": "24f08d1e-1b45-53af-93a0-1056f5ad9f47",
       "name": "Memory embeddings"
@@ -647,8 +487,8 @@
       "type": "n8n-nodes-base.dataTableTool",
       "typeVersion": 1.1,
       "position": [
-        2500,
-        260
+        1984,
+        1584
       ],
       "id": "8fa4c161-6556-5547-9e64-8d0fd7f0ef80",
       "name": "cerebellum_set_reminder"
@@ -664,8 +504,8 @@
       "type": "@n8n/n8n-nodes-langchain.agentTool",
       "typeVersion": 3,
       "position": [
-        1700,
-        -720
+        1456,
+        1712
       ],
       "id": "a03eeb76-c29d-5b29-a72a-1d8376a789a3",
       "name": "parietal_lobe"
@@ -692,8 +532,8 @@
       "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
       "typeVersion": 1.1,
       "position": [
-        1480,
-        -480
+        1680,
+        2080
       ],
       "id": "84fa7345-4bac-582e-b011-f76ea6af4343",
       "name": "Weather sense"
@@ -718,8 +558,8 @@
       "type": "n8n-nodes-base.googleCalendarTool",
       "typeVersion": 1.3,
       "position": [
-        1700,
-        -480
+        1680,
+        1920
       ],
       "id": "78bce2eb-24a9-5b39-bb2f-ae8762b37d07",
       "name": "Calendar sense"
@@ -729,8 +569,8 @@
       "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
       "typeVersion": 1,
       "position": [
-        1920,
-        -480
+        1824,
+        1920
       ],
       "id": "97cc544d-2dd0-5c91-8ed9-326bbc09766f",
       "name": "Encyclopedic sense"
@@ -746,8 +586,8 @@
       "type": "@n8n/n8n-nodes-langchain.agentTool",
       "typeVersion": 3,
       "position": [
-        840,
-        -1160
+        1312,
+        1904
       ],
       "id": "2242d703-c475-513e-a128-bfe6e99c9d08",
       "name": "corpus_callosum"
@@ -763,8 +603,8 @@
       "type": "@n8n/n8n-nodes-langchain.agentTool",
       "typeVersion": 3,
       "position": [
-        460,
-        -1160
+        1312,
+        2256
       ],
       "id": "9e2b752f-2653-5ba0-ac48-1c0bb68b6eb5",
       "name": "left_hemisphere"
@@ -780,8 +620,8 @@
       "type": "@n8n/n8n-nodes-langchain.agentTool",
       "typeVersion": 3,
       "position": [
-        1180,
-        -1160
+        1568,
+        2256
       ],
       "id": "f3bd5736-8fd8-50b7-8f35-7596b8dea594",
       "name": "right_hemisphere"
@@ -814,8 +654,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1180,
-        -200
+        1712,
+        1088
       ],
       "id": "12287ced-e4e9-5d4e-b372-131561fdcb7b",
       "name": "Hippocampus: encode episode"
@@ -891,8 +731,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        320,
-        -120
+        2048,
+        1072
       ],
       "id": "6c19e8cf-c723-59eb-a891-4ada7fe61840",
       "name": "Broca's area: how to speak"
@@ -909,8 +749,8 @@
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 2.3,
       "position": [
-        60,
-        -160
+        2352,
+        944
       ],
       "id": "8c07f0c1-6f6b-5629-80bd-147d019185fb",
       "name": "Vocal cords: speak"
@@ -926,8 +766,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -200,
-        -160
+        2560,
+        944
       ],
       "id": "aa60ad1f-d148-5c1f-b18a-1c531dded229",
       "name": "Say it (voice note)"
@@ -943,8 +783,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -200,
-        20
+        2352,
+        1088
       ],
       "id": "7b3eb322-cbae-52b9-912a-1e8b07d168cd",
       "name": "Say it (text)"
@@ -966,8 +806,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        60,
-        120
+        2352,
+        1232
       ],
       "id": "f26b97b3-8847-5b08-ac25-604b121112ba",
       "name": "Say it (chat)"
@@ -986,8 +826,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        2460,
-        40
+        -384,
+        1728
       ],
       "id": "72ae512a-e96f-50cf-814d-fa03d650fe74",
       "name": "Cerebellum pulse"
@@ -1021,8 +861,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
-        40
+        -160,
+        1728
       ],
       "id": "553d2a7c-4b49-5e34-9ff2-1957fb5d7e75",
       "name": "Due reminders"
@@ -1038,8 +878,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2680,
-        220
+        -160,
+        1920
       ],
       "id": "7dd58f14-c137-5d8c-b45f-eea389b0abb5",
       "name": "Nudge",
@@ -1079,8 +919,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
-        400
+        -160,
+        2096
       ],
       "id": "5d31b9a3-a865-553d-b16b-93970d524ecb",
       "name": "Mark done"

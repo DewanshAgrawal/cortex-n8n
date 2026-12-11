@@ -1,4 +1,4 @@
-"""Generates the Cortex workflows. Positions are laid out so the canvas reads as a brain (side view, facing left)."""
+"""Generates the Cortex workflows. The main canvas uses a hand-arranged left-to-right layout (LAYOUT below)."""
 import json, uuid, pathlib
 
 LC = "@n8n/n8n-nodes-langchain."
@@ -10,11 +10,30 @@ def uid(seed):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "cortex/" + seed))
 
 
+# Hand-arranged layout for the main brain: signals flow left to right, tools and sub-agents hang below the agent.
+LAYOUT = {
+    "Brainstem: Telegram": (-384, 1360), "Brainstem: Chat": (-384, 1552), "Sensory router": (-176, 1344),
+    "Wernicke's area: transcribe": (128, 1136), "Visual cortex: see photo": (128, 1328),
+    "Heard": (304, 1136), "Seen": (304, 1328), "Read": (304, 1504), "Typed": (304, 1664),
+    "Thalamus relay": (688, 1392), "Amygdala: gut feeling": (880, 1392), "Frontal lobe: Cortex agent": (1248, 1392),
+    "Neurons (OpenRouter)": (976, 2560), "Working memory": (1344, 1616), "prefrontal_think": (1840, 1584),
+    "hippocampus_recall": (1568, 1584), "Memory embeddings": (1728, 1728), "cerebellum_set_reminder": (1984, 1584),
+    "parietal_lobe": (1456, 1712), "Weather sense": (1680, 2080), "Calendar sense": (1680, 1920),
+    "Encyclopedic sense": (1824, 1920), "corpus_callosum": (1312, 1904), "left_hemisphere": (1312, 2256),
+    "right_hemisphere": (1568, 2256), "Hippocampus: encode episode": (1712, 1088), "Broca's area: how to speak": (2048, 1072),
+    "Vocal cords: speak": (2352, 944), "Say it (voice note)": (2560, 944), "Say it (text)": (2352, 1088),
+    "Say it (chat)": (2352, 1232), "Cerebellum pulse": (-384, 1728), "Due reminders": (-160, 1728),
+    "Nudge": (-160, 1920), "Mark done": (-160, 2096),
+}
+
+
 class WF:
     def __init__(self, name):
         self.name, self.nodes, self.conn = name, [], {}
 
     def node(self, name, type_, ver, pos, params=None, **extra):
+        if self.name == "Cortex":
+            pos = LAYOUT[name]
         n = {"parameters": params or {}, "type": type_, "typeVersion": ver, "position": list(pos), "id": uid(self.name + name), "name": name}
         n.update(extra)
         self.nodes.append(n)
@@ -66,17 +85,6 @@ NEURONS = "Neurons (OpenRouter)"
 # ─────────────────────────────── Cortex (main) ───────────────────────────────
 w = WF("Cortex")
 
-# Lobes, drawn as coloured sticky notes. Brain faces left: frontal lobe on the left, cerebellum bottom right.
-w.sticky("Title", "# 🧠 CORTEX\nA second brain you text. Every region below is a real agent, tool or step doing that region's job.", -460, -1320, 760, 280, 7)
-w.sticky("Hemispheres", "## Left & right hemispheres\nBig open questions go to both halves. The corpus callosum merges logic and imagination into one answer.", 300, -1320, 1100, 280, 3)
-w.sticky("Frontal lobe", "## Frontal lobe\nPlans, decides and calls the other regions as tools.", -460, -1040, 1000, 720, 5)
-w.sticky("Parietal lobe", "## Parietal lobe\nSenses the outside world: weather, calendar, facts.", 1400, -1040, 760, 620, 6)
-w.sticky("Occipital lobe", "## Occipital lobe\nVision: reads the photos you send.", 2160, -620, 520, 560, 2)
-w.sticky("Temporal lobe", "## Temporal lobe\nWernicke's area understands speech. The hippocampus stores and recalls memories. The amygdala reads mood.", 540, -320, 1240, 560, 4)
-w.sticky("Thalamus", "## Thalamus\nRelays every sense to the cortex.", 1780, -60, 600, 300, 1)
-w.sticky("Broca's area", "## Broca's area\nSpeech: answers by text, voice note or chat.", -460, -320, 1000, 600, 3)
-w.sticky("Cerebellum", "## Cerebellum\nTiming and habits: fires reminders the frontal lobe scheduled.", 2380, -60, 600, 600, 6)
-w.sticky("Brainstem", "## Brainstem\nKeeps it alive: every signal enters here.", 1540, 260, 840, 400, 7)
 
 # Brainstem: triggers
 w.node("Brainstem: Telegram", BASE + "telegramTrigger", 1.2, (1600, 380), {"updates": ["message"], "additionalFields": {"download": True}}, webhookId=uid("tg-webhook"))

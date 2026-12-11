@@ -1,8 +1,10 @@
-# 🧠 Cortex: a second brain built as a brain in n8n
+# 🧠 Cortex: mimicking a human brain in n8n, for fun
 
-Cortex is a personal assistant you text on Telegram (or in n8n's chat window). Under the hood it's an n8n workflow laid out like a brain. Each region is a real agent, tool or step doing that region's job, and the lobes are drawn on the canvas.
+Cortex is a fun, recreational experiment: what happens if you build an AI assistant in n8n the way a human brain is wired? Every node is named after the brain region whose job it does. A voice note is "heard" by Wernicke's area, a photo is "seen" by the visual cortex, the amygdala has a gut feeling about your message before the frontal lobe thinks about it, and at night a second workflow "dreams" to turn the day's conversations into long-term memories.
 
-![Cortex workflow canvas](docs/cortex-brain.png)
+It isn't a product. It's a playground for trying out agentic patterns in n8n (sub-agents, agents as tools, memory, a multi-agent debate) with a theme that makes them easy to follow. You talk to it on Telegram or in n8n's chat window.
+
+![Cortex workflow canvas](docs/cortex-brain-v2.png)
 
 ## How a thought travels
 
@@ -19,7 +21,7 @@ Cortex is a personal assistant you text on Telegram (or in n8n's chat window). U
 6. **Broca's area.** The reply goes out the way the message came in: a voice note gets a spoken voice note back (OpenAI TTS), a Telegram text gets text, and chat gets a chat reply.
 7. **Cerebellum.** Every 5 minutes, a pulse checks for reminders that are due, nudges you on Telegram, and marks them done.
 
-All the sub-agents share one model node, **Neurons** (Gemini 2.5 Flash via OpenRouter). Its dashed connections fan out across the canvas like neurons.
+All the agents share one model node, **Neurons** (Gemini 2.5 Flash via OpenRouter).
 
 ## 🌙 Dreaming
 
@@ -71,9 +73,9 @@ Things to try:
 
 ## How it was built
 
-`scripts/build_workflows.py` generates both workflows. It places every node inside its lobe and wires the agents, so the brain layout can be changed in one place. `scripts/check_workflow.py` checks the exported JSON for credentials, personal data and broken connections, and CI runs it on every push.
+`scripts/build_workflows.py` generates both workflows. The main canvas uses a hand-arranged left-to-right layout (the `LAYOUT` table in the script): senses on the left, the agent in the middle with its tools and sub-agents below it, and speech on the right. An earlier version drew every lobe as a sticky note, but it was too busy to read. `scripts/check_workflow.py` checks the exported JSON for credentials, personal data and broken connections, and CI runs it on every push.
 
-Both workflows were imported into n8n 2.50 and render with no parameter errors. The only warnings are the credentials you add yourself.
+Both workflows were imported into n8n 2.50 and render with no parameter errors. The only warnings are the credentials you add yourself. It hasn't been run end to end with live API keys yet, so expect to fix a thing or two on the first real run.
 
 ## Limitations
 
@@ -88,7 +90,7 @@ Both workflows were imported into n8n 2.50 and render with no parameter errors. 
 docker-compose.yml             n8n with a persistent volume, on port 8678
 workflows/cortex.json          the brain
 workflows/cortex-dreaming.json the 3 AM sleep cycle
-scripts/build_workflows.py     generates both workflows and the brain layout
+scripts/build_workflows.py     generates both workflows
 scripts/check_workflow.py      secret and connection checks
 docs/                          canvas screenshots
 ```
