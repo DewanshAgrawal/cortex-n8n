@@ -1,0 +1,1488 @@
+{
+  "name": "Cortex",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🧠 CORTEX\nA second brain you text. Every region below is a real agent, tool or step doing that region's job.",
+        "height": 280,
+        "width": 760,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -1320
+      ],
+      "id": "2ef73ba3-c8ef-5180-9980-5d9412ce1948",
+      "name": "Title"
+    },
+    {
+      "parameters": {
+        "content": "## Left & right hemispheres\nBig open questions go to both halves. The corpus callosum merges logic and imagination into one answer.",
+        "height": 280,
+        "width": 1100,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        300,
+        -1320
+      ],
+      "id": "847541be-c0f0-549b-85a0-2463300a045f",
+      "name": "Hemispheres"
+    },
+    {
+      "parameters": {
+        "content": "## Frontal lobe\nPlans, decides and calls the other regions as tools.",
+        "height": 720,
+        "width": 1000,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -1040
+      ],
+      "id": "2b1c4d62-f6d6-512b-b0cb-f096e69592f3",
+      "name": "Frontal lobe"
+    },
+    {
+      "parameters": {
+        "content": "## Parietal lobe\nSenses the outside world: weather, calendar, facts.",
+        "height": 620,
+        "width": 760,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        -1040
+      ],
+      "id": "f878a399-3f4b-5f87-8d4f-f0365a81c550",
+      "name": "Parietal lobe"
+    },
+    {
+      "parameters": {
+        "content": "## Occipital lobe\nVision: reads the photos you send.",
+        "height": 560,
+        "width": 520,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        -620
+      ],
+      "id": "ebfa9736-031f-5204-8bca-2570b767fdbe",
+      "name": "Occipital lobe"
+    },
+    {
+      "parameters": {
+        "content": "## Temporal lobe\nWernicke's area understands speech. The hippocampus stores and recalls memories. The amygdala reads mood.",
+        "height": 560,
+        "width": 1240,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -320
+      ],
+      "id": "b0f62ae6-5280-5bd1-9e0b-92ab8685226a",
+      "name": "Temporal lobe"
+    },
+    {
+      "parameters": {
+        "content": "## Thalamus\nRelays every sense to the cortex.",
+        "height": 300,
+        "width": 600,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1780,
+        -60
+      ],
+      "id": "15e96496-de78-58c6-a660-d286a70af0fc",
+      "name": "Thalamus"
+    },
+    {
+      "parameters": {
+        "content": "## Broca's area\nSpeech: answers by text, voice note or chat.",
+        "height": 600,
+        "width": 1000,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -320
+      ],
+      "id": "70e2583f-6a14-5e0a-a40f-568b25a85dbe",
+      "name": "Broca's area"
+    },
+    {
+      "parameters": {
+        "content": "## Cerebellum\nTiming and habits: fires reminders the frontal lobe scheduled.",
+        "height": 600,
+        "width": 600,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2380,
+        -60
+      ],
+      "id": "abb3fb3a-46d1-534c-8174-023eeecdb08c",
+      "name": "Cerebellum"
+    },
+    {
+      "parameters": {
+        "content": "## Brainstem\nKeeps it alive: every signal enters here.",
+        "height": 400,
+        "width": 840,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        260
+      ],
+      "id": "173ae73c-2cc1-5761-9742-650e559499c1",
+      "name": "Brainstem"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        1600,
+        380
+      ],
+      "id": "5356360b-bbc0-51a6-9885-39347b98be93",
+      "name": "Brainstem: Telegram",
+      "webhookId": "db12ed8e-5ccc-5958-9d3f-92edb4612dfd"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "responseMode": "lastNode",
+          "title": "Cortex",
+          "subtitle": "Your second brain"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        1600,
+        540
+      ],
+      "id": "f172c717-7946-5761-82c5-61c968c09dcc",
+      "name": "Brainstem: Chat",
+      "webhookId": "c4d4d8cc-b49c-5a12-b030-707178ab6d3c"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "216f1040-bfda-51df-a96d-8696300596c0",
+                    "leftValue": "={{ $('Brainstem: Telegram').item.json.message.voice ? 'yes' : 'no' }}",
+                    "rightValue": "yes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "voice"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "84f0673a-eec3-5919-a423-a21dd381102d",
+                    "leftValue": "={{ $('Brainstem: Telegram').item.json.message.photo ? 'yes' : 'no' }}",
+                    "rightValue": "yes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "photo"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "text"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1860,
+        380
+      ],
+      "id": "ca735a65-c50b-5d3d-a1e4-186d5196ab43",
+      "name": "Sensory router"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        980,
+        -40
+      ],
+      "id": "bef7131e-6b61-5bb6-ad70-85bd00069522",
+      "name": "Wernicke's area: transcribe"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "models/gemini-2.5-flash"
+        },
+        "text": "=Describe what is in this photo in 2-4 sentences, then pull out any text, numbers or dates you can read. The sender's caption: {{ $('Brainstem: Telegram').item.json.message.caption || 'none' }}",
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2300,
+        -420
+      ],
+      "id": "5040ada4-7e1c-5745-b87c-099be1f2ef7f",
+      "name": "Visual cortex: see photo"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dce9194-7a11-5732-bd36-ebc838d55f56",
+              "name": "chat_id",
+              "value": "={{ $('Brainstem: Telegram').item.json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a53bd411-b75b-5c80-a412-901dd0f2f590",
+              "name": "channel",
+              "value": "telegram",
+              "type": "string"
+            },
+            {
+              "id": "d72c56bc-6da5-5534-ba02-9e91547c4695",
+              "name": "modality",
+              "value": "voice",
+              "type": "string"
+            },
+            {
+              "id": "525661b1-f89b-5672-b6b1-b03210a5923f",
+              "name": "signal",
+              "value": "={{ $json.text || $json.content?.parts?.[0]?.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        -40
+      ],
+      "id": "7043a34e-c4cb-532f-860d-bbcad9303273",
+      "name": "Heard"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dce9194-7a11-5732-bd36-ebc838d55f56",
+              "name": "chat_id",
+              "value": "={{ $('Brainstem: Telegram').item.json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a53bd411-b75b-5c80-a412-901dd0f2f590",
+              "name": "channel",
+              "value": "telegram",
+              "type": "string"
+            },
+            {
+              "id": "d14c5565-f5b8-535f-ad51-86e2c40c3640",
+              "name": "modality",
+              "value": "photo",
+              "type": "string"
+            },
+            {
+              "id": "0444d855-4eb4-5573-b1fc-34f906c692b8",
+              "name": "signal",
+              "value": "=[Photo] {{ $json.text || $json.content?.parts?.[0]?.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2300,
+        -220
+      ],
+      "id": "d7c75c4a-b8be-550a-a5cf-7078b0bdc781",
+      "name": "Seen"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dce9194-7a11-5732-bd36-ebc838d55f56",
+              "name": "chat_id",
+              "value": "={{ $('Brainstem: Telegram').item.json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a53bd411-b75b-5c80-a412-901dd0f2f590",
+              "name": "channel",
+              "value": "telegram",
+              "type": "string"
+            },
+            {
+              "id": "21880066-1422-5fba-902f-dd60833b1c00",
+              "name": "modality",
+              "value": "text",
+              "type": "string"
+            },
+            {
+              "id": "0382d682-b9dc-527e-b635-0075acf76847",
+              "name": "signal",
+              "value": "={{ $('Brainstem: Telegram').item.json.message.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1880,
+        100
+      ],
+      "id": "e123af1c-9e2e-5719-a80a-84e7d5264419",
+      "name": "Read"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1cda27fc-a901-59e1-b272-c85b97e859ba",
+              "name": "chat_id",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "cb8c57dc-180c-501a-b0c7-69122fcb5af2",
+              "name": "channel",
+              "value": "chat",
+              "type": "string"
+            },
+            {
+              "id": "21880066-1422-5fba-902f-dd60833b1c00",
+              "name": "modality",
+              "value": "text",
+              "type": "string"
+            },
+            {
+              "id": "d59a1d0f-7bb1-5903-8a34-6b8ba572b29c",
+              "name": "signal",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1860,
+        540
+      ],
+      "id": "024ef6d8-880c-5751-85ff-ef0153f4714b",
+      "name": "Typed"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "350f194a-876e-594d-aadb-34e4d7f52741",
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2100,
+        100
+      ],
+      "id": "ba971f7e-45a5-58be-b894-55f3b1896381",
+      "name": "Thalamus relay"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Thalamus relay').item.json.signal }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are the amygdala. Read the message and reply with ONE line only, in this format: mood=<one word>; urgency=<low|medium|high>; energy=<low|medium|high>. No other text."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1560,
+        -200
+      ],
+      "id": "2a18073c-70ab-5aab-bed8-11b15bfb8f60",
+      "name": "Amygdala: gut feeling"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Amygdala: {{ $json.text }}\nChannel: {{ $('Thalamus relay').item.json.channel }} | Came in as: {{ $('Thalamus relay').item.json.modality }}\nNow: {{ $now.toFormat('cccc d LLLL yyyy, HH:mm') }}\n\nMessage:\n{{ $('Thalamus relay').item.json.signal }}",
+        "options": {
+          "systemMessage": "You are Cortex, a second brain for one person. You are warm, sharp and brief, like a friend who remembers everything.\n\nYou are made of brain regions, and you can call them as tools:\n- hippocampus_recall: search long-term memories about the person. Use it whenever the message touches their life, plans, preferences or past conversations.\n- cerebellum_set_reminder: schedule a reminder. Use it whenever they ask to be reminded or mention a deadline they want help with.\n- parietal_lobe: the outside world (weather, their calendar, facts). Use it for anything about now, today, or the real world.\n- corpus_callosum: for big, open or emotional questions, it asks a logical and a creative hemisphere and merges both views.\n- prefrontal_think: think step by step before a tricky answer.\n\nThe amygdala's read of the message is given to you. If urgency is high or mood is low, lead with care before facts.\nIf the message came as a voice note, answer in plain spoken sentences with no markdown, lists or emoji.\nNever invent memories. If you don't know something about them, ask.",
+          "maxIterations": 8
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        -760
+      ],
+      "id": "5debfeef-bf6c-52f7-9e1f-42e9caef90eb",
+      "name": "Frontal lobe: Cortex agent"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        860,
+        -560
+      ],
+      "id": "9e263b17-977d-5a30-8b46-e7f4ca2f20f5",
+      "name": "Neurons (OpenRouter)"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Thalamus relay').item.json.chat_id }}",
+        "contextWindowLength": 12
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        -520
+      ],
+      "id": "68a16c93-d018-5d02-aa51-a46cb3e972aa",
+      "name": "Working memory"
+    },
+    {
+      "parameters": {
+        "description": "Think step by step before answering something tricky. Not visible to the user."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        -380,
+        -520
+      ],
+      "id": "2e48862a-ab0a-5227-ac3c-21aa4a83024b",
+      "name": "prefrontal_think"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search long-term memories about the person (facts, preferences, plans, feelings).",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "cortex_long_term",
+          "cachedResultName": "cortex_long_term"
+        },
+        "topK": 6
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        620,
+        -200
+      ],
+      "id": "04ece733-4372-59e4-94a4-83e3df2b3ee3",
+      "name": "hippocampus_recall"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        700,
+        40
+      ],
+      "id": "24f08d1e-1b45-53af-93a0-1056f5ad9f47",
+      "name": "Memory embeddings"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Schedule a reminder for the person. Give the exact time and the reminder text.",
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_reminders"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Thalamus relay').item.json.chat_id }}",
+            "remind_at": "={{ $fromAI('remind_at', 'When to send the reminder, as an ISO 8601 date-time with timezone offset', 'string') }}",
+            "message": "={{ $fromAI('message', 'The reminder text, written to the person', 'string') }}",
+            "done": false
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        2500,
+        260
+      ],
+      "id": "8fa4c161-6556-5547-9e64-8d0fd7f0ef80",
+      "name": "cerebellum_set_reminder"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Senses the outside world: current weather and forecast, the person's calendar, and encyclopedic facts. Ask it in plain language.",
+        "text": "={{ $fromAI('request', 'What you want to know about the outside world', 'string') }}",
+        "options": {
+          "systemMessage": "You are the parietal lobe. Use your tools to answer the request with facts only, briefly. Default location: Dubai (25.2, 55.27) unless told otherwise."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1700,
+        -720
+      ],
+      "id": "a03eeb76-c29d-5b29-a72a-1d8376a789a3",
+      "name": "parietal_lobe"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Current weather and 3-day forecast for a latitude and longitude.",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto",
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "latitude",
+              "description": "Latitude, e.g. 25.2",
+              "type": "number"
+            },
+            {
+              "name": "longitude",
+              "description": "Longitude, e.g. 55.27",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        1480,
+        -480
+      ],
+      "id": "84fa7345-4bac-582e-b011-f76ea6af4343",
+      "name": "Weather sense"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "List the person's calendar events between two times.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary",
+          "cachedResultName": "primary"
+        },
+        "returnAll": false,
+        "limit": 15,
+        "timeMin": "={{ $fromAI('after', 'Start of the time window, ISO 8601', 'string') }}",
+        "timeMax": "={{ $fromAI('before', 'End of the time window, ISO 8601', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1700,
+        -480
+      ],
+      "id": "78bce2eb-24a9-5b39-bb2f-ae8762b37d07",
+      "name": "Calendar sense"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        -480
+      ],
+      "id": "97cc544d-2dd0-5c91-8ed9-326bbc09766f",
+      "name": "Encyclopedic sense"
+    },
+    {
+      "parameters": {
+        "toolDescription": "For big, open or emotional questions. Consults the logical left hemisphere and the creative right hemisphere, then merges both into one answer.",
+        "text": "={{ $fromAI('question', 'The question, with any context the hemispheres need', 'string') }}",
+        "options": {
+          "systemMessage": "You are the corpus callosum. Always ask BOTH left_hemisphere and right_hemisphere the same question, then merge their answers into one short reply that keeps the best of each. Say where they disagree."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        840,
+        -1160
+      ],
+      "id": "2242d703-c475-513e-a128-bfe6e99c9d08",
+      "name": "corpus_callosum"
+    },
+    {
+      "parameters": {
+        "toolDescription": "The logical hemisphere: structured, analytical, practical.",
+        "text": "={{ $fromAI('question', 'The question', 'string') }}",
+        "options": {
+          "systemMessage": "You are the left hemisphere: logical, structured, evidence-first. Give a concise, practical answer with clear reasoning."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        460,
+        -1160
+      ],
+      "id": "9e2b752f-2653-5ba0-ac48-1c0bb68b6eb5",
+      "name": "left_hemisphere"
+    },
+    {
+      "parameters": {
+        "toolDescription": "The creative hemisphere: intuitive, imaginative, emotional.",
+        "text": "={{ $fromAI('question', 'The question', 'string') }}",
+        "options": {
+          "systemMessage": "You are the right hemisphere: intuitive, creative and emotionally aware. Offer an unexpected angle, a metaphor or a bold idea, briefly."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1180,
+        -1160
+      ],
+      "id": "f3bd5736-8fd8-50b7-8f35-7596b8dea594",
+      "name": "right_hemisphere"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_episodic"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Thalamus relay').item.json.chat_id }}",
+            "channel": "={{ $('Thalamus relay').item.json.channel }}",
+            "mood": "={{ $('Amygdala: gut feeling').item.json.text }}",
+            "user_said": "={{ $('Thalamus relay').item.json.signal }}",
+            "cortex_said": "={{ $('Frontal lobe: Cortex agent').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1180,
+        -200
+      ],
+      "id": "12287ced-e4e9-5d4e-b372-131561fdcb7b",
+      "name": "Hippocampus: encode episode"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ac197ac4-67cf-57bd-98d0-2d00c8a2422a",
+                    "leftValue": "={{ $('Thalamus relay').item.json.modality }}",
+                    "rightValue": "voice",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "id": "7f94d85c-8f17-5e65-ba94-a74328003fa3",
+                    "leftValue": "={{ $('Thalamus relay').item.json.channel }}",
+                    "rightValue": "telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "voice note"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7f94d85c-8f17-5e65-ba94-a74328003fa3",
+                    "leftValue": "={{ $('Thalamus relay').item.json.channel }}",
+                    "rightValue": "telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "telegram text"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "chat"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -120
+      ],
+      "id": "6c19e8cf-c723-59eb-a891-4ada7fe61840",
+      "name": "Broca's area: how to speak"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "generate",
+        "model": "tts-1",
+        "input": "={{ $('Frontal lobe: Cortex agent').item.json.output }}",
+        "voice": "nova",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        60,
+        -160
+      ],
+      "id": "8c07f0c1-6f6b-5629-80bd-147d019185fb",
+      "name": "Vocal cords: speak"
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "={{ $('Thalamus relay').item.json.chat_id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -200,
+        -160
+      ],
+      "id": "aa60ad1f-d148-5c1f-b18a-1c531dded229",
+      "name": "Say it (voice note)"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Thalamus relay').item.json.chat_id }}",
+        "text": "={{ $('Frontal lobe: Cortex agent').item.json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -200,
+        20
+      ],
+      "id": "7b3eb322-cbae-52b9-912a-1e8b07d168cd",
+      "name": "Say it (text)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d6f2438-0433-5d45-a712-61617184937c",
+              "name": "output",
+              "value": "={{ $('Frontal lobe: Cortex agent').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        60,
+        120
+      ],
+      "id": "f26b97b3-8847-5b08-ac25-604b121112ba",
+      "name": "Say it (chat)"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2460,
+        40
+      ],
+      "id": "72ae512a-e96f-50cf-814d-fa03d650fe74",
+      "name": "Cerebellum pulse"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_reminders"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "done",
+              "condition": "eq",
+              "keyValue": "false"
+            },
+            {
+              "keyName": "remind_at",
+              "condition": "lte",
+              "keyValue": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2680,
+        40
+      ],
+      "id": "553d2a7c-4b49-5e34-9ff2-1957fb5d7e75",
+      "name": "Due reminders"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=⏰ {{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2680,
+        220
+      ],
+      "id": "7dd58f14-c137-5d8c-b45f-eea389b0abb5",
+      "name": "Nudge",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_reminders"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Due reminders').item.json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "done": true
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2680,
+        400
+      ],
+      "id": "5d31b9a3-a865-553d-b16b-93970d524ecb",
+      "name": "Mark done"
+    }
+  ],
+  "connections": {
+    "Brainstem: Telegram": {
+      "main": [
+        [
+          {
+            "node": "Sensory router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sensory router": {
+      "main": [
+        [
+          {
+            "node": "Wernicke's area: transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Visual cortex: see photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wernicke's area: transcribe": {
+      "main": [
+        [
+          {
+            "node": "Heard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visual cortex: see photo": {
+      "main": [
+        [
+          {
+            "node": "Seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brainstem: Chat": {
+      "main": [
+        [
+          {
+            "node": "Typed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Heard": {
+      "main": [
+        [
+          {
+            "node": "Thalamus relay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seen": {
+      "main": [
+        [
+          {
+            "node": "Thalamus relay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read": {
+      "main": [
+        [
+          {
+            "node": "Thalamus relay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Typed": {
+      "main": [
+        [
+          {
+            "node": "Thalamus relay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thalamus relay": {
+      "main": [
+        [
+          {
+            "node": "Amygdala: gut feeling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Amygdala: gut feeling": {
+      "main": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frontal lobe: Cortex agent": {
+      "main": [
+        [
+          {
+            "node": "Hippocampus: encode episode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hippocampus: encode episode": {
+      "main": [
+        [
+          {
+            "node": "Broca's area: how to speak",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broca's area: how to speak": {
+      "main": [
+        [
+          {
+            "node": "Vocal cords: speak",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say it (text)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say it (chat)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vocal cords: speak": {
+      "main": [
+        [
+          {
+            "node": "Say it (voice note)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cerebellum pulse": {
+      "main": [
+        [
+          {
+            "node": "Due reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Due reminders": {
+      "main": [
+        [
+          {
+            "node": "Nudge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nudge": {
+      "main": [
+        [
+          {
+            "node": "Mark done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Neurons (OpenRouter)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Amygdala: gut feeling",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "parietal_lobe",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "corpus_callosum",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "left_hemisphere",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "right_hemisphere",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Working memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "prefrontal_think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "hippocampus_recall": {
+      "ai_tool": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cerebellum_set_reminder": {
+      "ai_tool": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parietal_lobe": {
+      "ai_tool": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "corpus_callosum": {
+      "ai_tool": [
+        [
+          {
+            "node": "Frontal lobe: Cortex agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "hippocampus_recall",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather sense": {
+      "ai_tool": [
+        [
+          {
+            "node": "parietal_lobe",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar sense": {
+      "ai_tool": [
+        [
+          {
+            "node": "parietal_lobe",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encyclopedic sense": {
+      "ai_tool": [
+        [
+          {
+            "node": "parietal_lobe",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "left_hemisphere": {
+      "ai_tool": [
+        [
+          {
+            "node": "corpus_callosum",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "right_hemisphere": {
+      "ai_tool": [
+        [
+          {
+            "node": "corpus_callosum",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

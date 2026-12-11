@@ -1,0 +1,418 @@
+{
+  "name": "Cortex: Dreaming",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🌙 DREAMING\nEvery night at 3 AM Cortex sleeps: it replays the day, keeps what matters, forgets the noise, and rebuilds its long-term memory.",
+        "height": 160,
+        "width": 2220,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ],
+      "id": "b6715d1a-e5fd-5903-8819-bd6adba970bb",
+      "name": "Sleep"
+    },
+    {
+      "parameters": {
+        "content": "## REM sleep\nReplay and consolidate",
+        "height": 420,
+        "width": 1100,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -140
+      ],
+      "id": "652d622f-b140-5a7a-a169-6d57077ec2e1",
+      "name": "REM"
+    },
+    {
+      "parameters": {
+        "content": "## Waking up\nRebuild memory, forget, say good morning",
+        "height": 420,
+        "width": 1100,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        -140
+      ],
+      "id": "cc8037eb-005b-555a-a99d-3bf929e07bba",
+      "name": "Wake"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 3
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        40,
+        40
+      ],
+      "id": "cc868d68-a30c-57b4-8d3b-0f98d7976817",
+      "name": "3 AM"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_episodic"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        40
+      ],
+      "id": "6ab0c985-494c-5625-9d63-2b79725a43c7",
+      "name": "Replay the day"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One transcript per person, oldest first.\nconst byChat = {};\nfor (const { json: r } of $input.all()) {\n  (byChat[r.chat_id] ??= { chat_id: r.chat_id, channel: r.channel, lines: [] }).lines.push(\n    `[${r.createdAt}] (${r.mood}) They said: ${r.user_said}\\nCortex said: ${r.cortex_said}`);\n}\nreturn Object.values(byChat).map(c => ({ json: { chat_id: c.chat_id, channel: c.channel, transcript: c.lines.join('\\n\\n') } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        40
+      ],
+      "id": "84e7068a-1f42-5393-8a73-4c6ef8745cc4",
+      "name": "Group by person"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Today's conversations:\n\n{{ $json.transcript }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are Cortex, asleep. Replay today's conversations and write 3 to 7 durable memories about the person: facts, preferences, plans, worries, wins. One per line, each starting with '- '. Skip small talk and anything already obvious. Then a final line starting with 'Dream:' with one playful sentence about what you dreamt, inspired by their day."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        620,
+        40
+      ],
+      "id": "def09cfd-1afc-5b3b-b123-6e9ec2758c36",
+      "name": "REM: consolidate"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        640,
+        220
+      ],
+      "id": "7afacdd8-a61a-5113-a2fc-766628a10d4b",
+      "name": "Neurons (OpenRouter)"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_long_term"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Group by person').item.json.chat_id }}",
+            "date": "={{ $now.minus({ days: 1 }).toISODate() }}",
+            "memories": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        40
+      ],
+      "id": "e2fc309f-231d-523e-aca0-d375136be0a7",
+      "name": "Store long-term memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Group by person').item.json.chat_id }}",
+        "text": "=☀️ Good morning. While you slept I remembered:\n\n{{ $('REM: consolidate').item.json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1160,
+        -40
+      ],
+      "id": "5eb1bb76-f9b4-51e3-b1df-503a0283682a",
+      "name": "Good morning",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_long_term"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        -40
+      ],
+      "id": "63fba50a-fda8-58e5-a1e9-8e47dfb40423",
+      "name": "All long-term memories",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "cortex_long_term",
+          "cachedResultName": "cortex_long_term"
+        },
+        "clearStore": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        1580,
+        -40
+      ],
+      "id": "da419459-3e92-579f-89c5-3e8f13c1b9bf",
+      "name": "Rebuild hippocampus"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1500,
+        180
+      ],
+      "id": "274aa41f-e440-586e-861e-86e5284df8d6",
+      "name": "Memory embeddings"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "=Memories from {{ $json.date }}:\n{{ $json.memories }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        180
+      ],
+      "id": "6e2ab9df-d9d3-5679-9309-b8ff1b3432da",
+      "name": "Memory loader"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cortex_episodic"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1860,
+        -40
+      ],
+      "id": "ca7042f3-793a-5752-9d06-9bb0d97f91a9",
+      "name": "Forget the noise",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "3 AM": {
+      "main": [
+        [
+          {
+            "node": "Replay the day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replay the day": {
+      "main": [
+        [
+          {
+            "node": "Group by person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group by person": {
+      "main": [
+        [
+          {
+            "node": "REM: consolidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REM: consolidate": {
+      "main": [
+        [
+          {
+            "node": "Store long-term memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store long-term memory": {
+      "main": [
+        [
+          {
+            "node": "Good morning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Good morning": {
+      "main": [
+        [
+          {
+            "node": "All long-term memories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All long-term memories": {
+      "main": [
+        [
+          {
+            "node": "Rebuild hippocampus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rebuild hippocampus": {
+      "main": [
+        [
+          {
+            "node": "Forget the noise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Neurons (OpenRouter)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "REM: consolidate",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Rebuild hippocampus",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Rebuild hippocampus",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
